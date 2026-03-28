@@ -496,6 +496,7 @@ function KolContent({ user, appRecord, activeTab }: {
 
   // Campaigns state
   const { data: allCampaigns = [] } = useListCampaigns();
+  const { data: allTags = [] } = useListTags({});
   const categoryCount = (id: string) => allCampaigns.filter((c) => c.type === id).length;
   const categoryCampaigns = openedCategory ? allCampaigns.filter((c) => c.type === openedCategory) : [];
 
@@ -786,7 +787,7 @@ function KolContent({ user, appRecord, activeTab }: {
                         </div>
                       ) : (
                         categoryCampaigns.map((c, idx) => (
-                          <CampaignCard key={c.id} data={c} index={idx} compact />
+                          <CampaignCard key={c.id} data={c} index={idx} compact allTags={allTags} />
                         ))
                       )}
                     </div>
@@ -1189,7 +1190,7 @@ export default function AppPage() {
                 ) : (
                   <div className="flex flex-col gap-3">
                     {(currentData as any[]).map((item, idx) => (
-                      <CampaignCard key={item.id} data={item} index={idx} compact />
+                      <CampaignCard key={item.id} data={item} index={idx} compact allTags={tags} />
                     ))}
                   </div>
                 )

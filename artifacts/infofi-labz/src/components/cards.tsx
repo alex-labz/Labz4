@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { FaTelegram, FaXTwitter } from "react-icons/fa6";
-import type { Kol, Campaign, Case } from "@workspace/api-client-react";
+import type { Kol, Campaign, Case, Tag } from "@workspace/api-client-react";
 
 /* ─── KOL CARD ─────────────────────────────────────────────────────────────── */
 
@@ -101,15 +101,54 @@ export function KolCard({
 
 /* ─── CAMPAIGN CARD ─────────────────────────────────────────────────────────── */
 
+const STATUS_STYLE: Record<string, string> = {
+  active: "text-[#00FF00] border-[#00FF00]/30 bg-[#00FF00]/10",
+  paused: "text-[#FFB800] border-[#FFB800]/30 bg-[#FFB800]/10",
+  closed: "text-[#FF4444] border-[#FF4444]/30 bg-[#FF4444]/10",
+};
+
 export function CampaignCard({
   data,
   index = 0,
   compact = false,
+  allTags = [],
 }: {
   data: Campaign;
   index?: number;
   compact?: boolean;
+  allTags?: Tag[];
 }) {
+  const resolvedTags = allTags.filter((t) => data.tagIds?.includes(t.id));
+  const statusStyle = STATUS_STYLE[data.status] ?? STATUS_STYLE.closed;
+
+  const TagsAndStatus = (
+    <div className="flex items-center gap-1.5 flex-wrap">
+      {resolvedTags.map((t) => (
+        <span
+          key={t.id}
+          className="text-[9px] font-bold font-mono uppercase px-1.5 py-0.5 border"
+          style={{
+            color: t.color || "#00FFFF",
+            borderColor: `${t.color || "#00FFFF"}55`,
+            backgroundColor: `${t.color || "#00FFFF"}18`,
+          }}
+        >
+          {t.name}
+        </span>
+      ))}
+      {resolvedTags.length === 0 && data.tag && (
+        <span className="text-[#00FFFF] text-[9px] font-bold font-mono uppercase px-1.5 py-0.5 border border-[#00FFFF]/30 bg-[#00FFFF]/10">
+          {data.tag.toUpperCase()}
+        </span>
+      )}
+      {data.status && (
+        <span className={`text-[9px] font-bold font-mono uppercase px-1.5 py-0.5 border ${statusStyle}`}>
+          {data.status}
+        </span>
+      )}
+    </div>
+  );
+
   if (compact) {
     return (
       <div
@@ -129,24 +168,7 @@ export function CampaignCard({
         </div>
         <div className="flex-1 p-3 flex flex-col justify-between min-w-0">
           <div>
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              {data.tag && (
-                <span className="text-[#00FFFF] text-[10px] font-mono uppercase tracking-wide">
-                  [{data.tag.toUpperCase()}]
-                </span>
-              )}
-              {data.status && (
-                <span className={`text-[9px] font-bold font-mono uppercase px-1.5 py-0.5 border ${
-                  data.status === "active"
-                    ? "text-[#00FF00] border-[#00FF00]/30 bg-[#00FF00]/10"
-                    : data.status === "paused"
-                    ? "text-[#FFB800] border-[#FFB800]/30 bg-[#FFB800]/10"
-                    : "text-[#FF4444] border-[#FF4444]/30 bg-[#FF4444]/10"
-                }`}>
-                  {data.status}
-                </span>
-              )}
-            </div>
+            <div className="mb-1">{TagsAndStatus}</div>
             <h3 className="text-sm font-mono font-bold text-[#D9D9D9] leading-tight line-clamp-1 group-hover:text-[#00FF00] transition-colors">
               {data.title}
             </h3>
@@ -186,24 +208,7 @@ export function CampaignCard({
 
       <div className="p-6 flex-grow flex flex-col justify-between relative z-10">
         <div>
-          <div className="flex items-center gap-2 mb-3 flex-wrap">
-            {data.tag && (
-              <span className="text-[#00FFFF] text-[10px] font-mono uppercase tracking-wide">
-                [{data.tag.toUpperCase()}]
-              </span>
-            )}
-            {data.status && (
-              <span className={`text-[9px] font-bold font-mono uppercase px-1.5 py-0.5 border ${
-                data.status === "active"
-                  ? "text-[#00FF00] border-[#00FF00]/30 bg-[#00FF00]/10"
-                  : data.status === "paused"
-                  ? "text-[#FFB800] border-[#FFB800]/30 bg-[#FFB800]/10"
-                  : "text-[#FF4444] border-[#FF4444]/30 bg-[#FF4444]/10"
-              }`}>
-                {data.status}
-              </span>
-            )}
-          </div>
+          <div className="mb-3">{TagsAndStatus}</div>
           <h3 className="text-lg font-mono font-bold text-[#D9D9D9] mb-2 group-hover:text-[#00FF00] transition-colors">
             {data.title}
           </h3>
