@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "InfoFi Labz"
+version = "1.0.0"
+id = "artifacts/infofi-labz"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22122
+
+[services.development]
+run = "pnpm --filter @workspace/infofi-labz run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/infofi-labz", "run", "build" ]
+publicDir = "artifacts/infofi-labz/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22122"
+BASE_PATH = "/"

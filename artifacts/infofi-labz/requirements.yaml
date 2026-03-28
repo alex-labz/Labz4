@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For fluid UI animations, page transitions, and the complex Join Labz modal"
+  "react-icons": "For specific social media icons (FaTelegram, FaXTwitter) requested in the design"
+  "react-hook-form": "For robust form state management in the Join Labz modal and Admin panel"
+  "@hookform/resolvers": "To integrate Zod validation with react-hook-form"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes without style conflicts"
+
+images:
+  - path: "artifacts/infofi-labz/public/images/hero-bg.png"
+    description: "Dark futuristic crypto abstract background, subtle glowing gold and cyan network nodes, deep black space, glassmorphism elements floating, highly polished, 8k"
+    aspect_ratio: "16:9"
+
+notes:
+  - API base path is /api
+  - The Launch App button must open in a new tab using standard <a> tags with target="_blank"
+  - Admin image uploads go to POST /api/upload
+  - React Query hooks are imported from @workspace/api-client-react
