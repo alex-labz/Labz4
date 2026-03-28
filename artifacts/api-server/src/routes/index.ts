@@ -10,6 +10,7 @@ import uploadRouter from "./upload";
 import authRouter from "./auth";
 import usersRouter from "./users";
 import postsRouter from "./posts";
+import submissionsRouter from "./submissions";
 
 const router: IRouter = Router();
 
@@ -17,6 +18,7 @@ router.use(healthRouter);
 router.use(authRouter);
 router.use(kolsRouter);
 router.use(campaignsRouter);
+router.use(submissionsRouter);
 router.use(casesRouter);
 router.use(applicationsRouter);
 router.use(sectionsRouter);

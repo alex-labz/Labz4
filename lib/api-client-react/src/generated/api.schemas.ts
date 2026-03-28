@@ -28,6 +28,15 @@ export interface KolInput {
   telegram?: string;
 }
 
+export interface FormField {
+  id: string;
+  type: "text" | "textarea" | "url" | "number" | "select";
+  label: string;
+  placeholder?: string;
+  required: boolean;
+  options?: string[];
+}
+
 export interface Campaign {
   id: number;
   title: string;
@@ -39,6 +48,7 @@ export interface Campaign {
   /** active, closed, or pending */
   status: string;
   tagIds: number[];
+  formFields: FormField[];
 }
 
 export interface CampaignInput {
@@ -51,6 +61,21 @@ export interface CampaignInput {
   /** active, closed, or pending */
   status: string;
   tagIds: number[];
+  formFields?: FormField[];
+}
+
+export interface CampaignSubmission {
+  id: number;
+  campaignId: number;
+  userId: number;
+  answers: Record<string, string>;
+  /** pending, approved, or rejected */
+  status: string;
+  createdAt: string;
+  campaignTitle?: string | null;
+  campaignType?: string | null;
+  campaignImageUrl?: string | null;
+  userLogin?: string | null;
 }
 
 export interface Case {
